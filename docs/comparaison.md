@@ -44,3 +44,30 @@ La validation sert à choisir le seuil et le modèle, et le test sert à annonce
 Si on règle les hyperparamètres en regardant la validation ou le test, ces données ne sont plus
 « nouvelles » pour le modèle : le score annoncé serait trop optimiste. La validation croisée sur
 le train seul donne un choix honnête.
+
+
+## Choix du modèle (MLflow, normalisation standard)
+
+| Modèle | seuil | cout_val | cout_test | cv_pr_auc |
+|---|---|---|---|---|
+| hgb | 0.10 | 28 800 € | 28 955 € | 0.430 |
+| rf | 0.15 | 29 655 € | 29 890 € | 0.417 |
+| logreg | 0.10 | 32 165 € | 31 605 € | 0.390 |
+| knn | 0.10 | 32 290 € | 33 275 € | 0.337 |
+
+**1. Quel modèle choisissez-vous, et pourquoi ?**
+On choisit hgb : c'est le modèle dont la campagne coûte le moins cher en validation
+(28 800 €), soit 855 € de moins que rf et environ 3 400 € de moins que logreg et knn.
+C'est aussi lui qui a la meilleure PR AUC en validation croisée (0.430). Son seuil est 0,1 :
+on appelle tous les clients qui ont au moins 10 % de chances de souscrire. Ce seuil bas
+s'explique par les coûts : rater un client qui aurait souscrit coûte 50 €, soit 10 fois
+plus cher qu'un appel (5 €), donc il vaut mieux appeler large.
+Coût annoncé sur le test : 28 955 €, très proche du coût en validation (28 800 €) :
+le modèle se comporte pareil sur des clients jamais vus.
+
+**2. Pourquoi choisir sur cout_val et pas sur cout_test ?**
+Le test sert seulement à annoncer le résultat final, sur des clients que le modèle et nos
+choix n'ont jamais vus. Si on choisissait le modèle (ou le seuil) en regardant cout_test,
+on utiliserait le test pour prendre une décision : il ne serait plus « neuf », et le coût
+annoncé serait trop optimiste. On choisit donc sur la validation, et on regarde le test une
+seule fois, à la fin.
