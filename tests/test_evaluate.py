@@ -10,7 +10,8 @@ PROBA = np.array([0.9, 0.4, 0.2, 0.05])
 
 @pytest.mark.parametrize(
     ("seuil", "attendu"),
-    [(0.5, 55.0), (0.3, 60.0), (0.1, 15.0), (0.0, 20.0)],
+    # 0.4 = la proba du 2e client : distingue >= (on l'appelle) de > (on ne l'appelle pas)
+    [(0.5, 55.0), (0.3, 60.0), (0.1, 15.0), (0.0, 20.0), (0.4, 60.0)],
 )
 def test_cout_par_seuil(seuil, attendu):
     assert cout_metier(Y, PROBA, seuil) == attendu
