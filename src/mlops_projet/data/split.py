@@ -4,13 +4,14 @@ from sklearn.model_selection import train_test_split
 from mlops_projet.data.load import load_bank_data
 from mlops_projet.features.build import build_features, build_target
 
-SEED=42
-TEST_SIZE=0.2
-VAL_SIZE=0.25
+SEED = 42
+TEST_SIZE = 0.2
+VAL_SIZE = 0.25
 
-def charger_et_decouper()->tuple[ 
-    pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.Series, pd.Series, pd.Series]:
 
+def charger_et_decouper() -> tuple[
+    pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.Series, pd.Series, pd.Series
+]:
     """60 % train (apprendre), 20 % validation (choisir), 20 % test (annoncer)."""
     df = load_bank_data()  # charge les 45 211 clients
     X = build_features(df)  # les 19 colonnes d'entrée
