@@ -71,3 +71,10 @@ choix n'ont jamais vus. Si on choisissait le modèle (ou le seuil) en regardant 
 on utiliserait le test pour prendre une décision : il ne serait plus « neuf », et le coût
 annoncé serait trop optimiste. On choisit donc sur la validation, et on regarde le test une
 seule fois, à la fin.
+## TP 4 · Partie 1 : le registre de modèles
+
+**1. Pourquoi l'API de la séance 5 chargera-t-elle @champion, et non version 2 ?**
+Un alias est une étiquette qu'on déplace d'une version à l'autre. Si un meilleur modèle arrive, ou s'il faut revenir en arrière, il suffit de déplacer @champion : le code de l'API ne change pas et n'a pas besoin d'être redéployé. Avec « version 2 » écrit en dur, il faudrait modifier le code à chaque changement de modèle.
+
+**2. Pourquoi le challenger doit-il être un autre type de modèle ?**
+Le challenger est la solution de secours. Un deuxième hgb aurait les mêmes faiblesses que le champion : il se tromperait sur les mêmes clients et réagirait de la même façon à une dérive. Un autre algorithme (ici rf) est une vraie alternative si le champion pose problème.
